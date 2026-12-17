@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RobotTask } from './RobotTask.js';
+import type { Isco4110SchemeEntry } from './Isco4110SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PracticeProfile {
+export namespace Isco4110Receipt {
   export type PropertyKeys =
-    | 'complianceLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
-    | 'establishedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'practiceName'
-    | 'robotFleetSize'
-    | 'serviceScope'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly robotTasks: RobotTask.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4110SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly complianceLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,18 +58,6 @@ export namespace PracticeProfile {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EstablishedAt'
-     */
-    readonly establishedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,27 +70,39 @@ export namespace PracticeProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PracticeName'
+     *   display name: 'ReceiptId'
      */
-    readonly practiceName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RobotFleetSize'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly robotFleetSize: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceScope'
+     *   display name: 'RootCid'
      */
-    readonly serviceScope: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace PracticeProfile {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PracticeProfile, PracticeProfile.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4110Receipt, Isco4110Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PracticeProfile.Props = keyof PracticeProfile.Props,
-  > = $Osdk.Instance<PracticeProfile, OPTIONS, K>;
+    K extends keyof Isco4110Receipt.Props = keyof Isco4110Receipt.Props,
+  > = $Osdk.Instance<Isco4110Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PracticeProfile.Props = keyof PracticeProfile.Props,
+    K extends keyof Isco4110Receipt.Props = keyof Isco4110Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PracticeProfile extends $ObjectTypeDefinition {
+export interface Isco4110Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PracticeProfile';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco4110Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PracticeProfile.ObjectSet;
-    props: PracticeProfile.Props;
-    linksType: PracticeProfile.Links;
-    strictProps: PracticeProfile.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PracticeProfile';
-    description: 'Configuration and operational profile for the independent office administration practice, including service scope and compliance settings.';
-    displayName: 'Practice Profile';
+    objectSet: Isco4110Receipt.ObjectSet;
+    props: Isco4110Receipt.Props;
+    linksType: Isco4110Receipt.Links;
+    strictProps: Isco4110Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco4110Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-4110.';
+    displayName: 'ISCO-4110 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface PracticeProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      robotTasks: $ObjectMetadata.Link<RobotTask, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco4110SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      complianceLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,18 +193,6 @@ export interface PracticeProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EstablishedAt'
-       */
-      establishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,27 +205,39 @@ export interface PracticeProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PracticeName'
+       *   display name: 'ReceiptId'
        */
-      practiceName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotFleetSize'
+       *   display name: 'RepositoryAnchorId'
        */
-      robotFleetSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceScope'
+       *   display name: 'RootCid'
        */
-      serviceScope: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface PracticeProfile extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PracticeProfile';
+    rid: 'ri.Isco4110Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PracticeProfile = {
+export const Isco4110Receipt = {
   type: 'object',
-  apiName: 'PracticeProfile',
+  apiName: 'Isco4110Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PracticeProfile',
+    rid: 'ri.Isco4110Receipt',
   },
-} satisfies PracticeProfile & { internalDoNotUseMetadata: { rid: string } } as PracticeProfile;
+} satisfies Isco4110Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco4110Receipt;
